@@ -9,6 +9,8 @@ import { Callout } from 'nextra/components'
 
 The Individual Verifications API enables developers to check whether users have completed specific identity verifications (government ID, phone, biometrics) and query their verification status.
 
+On Optimism mainnet, these endpoints read Sign Protocol attestations. Until December 10, 2027, they also check for an SBT when the corresponding attestation is absent.
+
 <Callout type="info">
 Looking to query attestations directly? See [Attestation Protocols](/building-with-passport/individual-verifications/major-concepts/attestation-protocols) for Sign Protocol schema documentation and direct query methods.
 </Callout>

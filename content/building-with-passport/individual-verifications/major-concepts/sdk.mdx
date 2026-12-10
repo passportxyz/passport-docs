@@ -9,6 +9,24 @@ import { Callout } from 'nextra/components'
 
 The Human ID SDK allows you to embed Individual Verifications directly into your website or dApp, providing a seamless verification experience without redirecting users.
 
+## Reading verification status
+
+Human ID will stop minting SBTs on Optimism mainnet on December 10, 2027.
+
+Use `getKycSPAttestationByAddress`, `getZkPassportSPAttestationByAddress`,
+`getPhoneSPAttestationByAddress`, `getBiometricsSPAttestationByAddress`, or
+`getBiometricsAllowSybilsSPAttestationByAddress` for the corresponding credential.
+These readers return a validated attestation, return null for absence, and throw
+on invalid attestations or lookup failures. Pass an optional bigint action ID
+for a campaign. `getCleanHandsSPAttestationByAddress(address, actionId)` also accepts an optional action ID.
+
+```ts
+import { getKycSPAttestationByAddress } from '@holonym-foundation/human-id-sdk'
+
+const credential = await getKycSPAttestationByAddress(address)
+if (credential) console.log(credential.publicValues[3].toString())
+```
+
 ## Installation
 
 ```bash
