@@ -34,13 +34,15 @@ No API key is needed. Cache results on your side rather than querying on every p
 
 ## Errors
 
+These apply to the `/sybil-resistance` endpoints.
+
 | Status | Body | Cause |
 |---|---|---|
 | 400 | `{"error": "Request query params do not include user address"}` | `user` is missing |
 | 400 | `{"error": "Request query params do not include action-id"}` | `action-id` is missing |
-| 400 | `{"error": "Invalid user address"}` | `user` is not a valid EVM address |
-| 400 | `{"error": "Invalid action-id"}` | `action-id` is not a number |
-| 500 | `{"error": "An unexpected error occured"}` | Server error. Retry later. |
+| 400 | `{"error": "Invalid user address"}` | `user` is not 42 characters starting with `0x` |
+| 400 | `{"error": "Invalid action-id"}` | `action-id` is not a number, or is `0` |
+| 500 | `{"error": "An unexpected error occured"}` | Server error, or a malformed address, action ID or network. |
 
 A wallet that is not verified, or is a duplicate of another wallet, returns `200` with `{"result": false}`. The API does not say which.
 

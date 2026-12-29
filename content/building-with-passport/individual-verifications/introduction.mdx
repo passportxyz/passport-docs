@@ -52,14 +52,26 @@ Each verification type (Gov ID, Phone, Biometrics, Clean Hands) uses a different
 | **Biometrics** | Non-identifying face uniqueness and liveness check | [id.human.tech/biometrics](https://id.human.tech/biometrics) |
 | **Proof of Clean Hands** | Sanctions and PEP list verification (AML compliance) | [id.human.tech/clean-hands](https://id.human.tech/clean-hands) |
 
+
+### Sandbox Environment
+
+For testing and development, sandbox versions are available:
+
+| Verification | Sandbox Link |
+|--------------|--------------|
+| Government ID (KYC) | [id.human.tech/sandbox/gov-id](https://id.human.tech/sandbox/gov-id) |
+| Phone | [id.human.tech/sandbox/phone](https://id.human.tech/sandbox/phone) |
+| Proof of Clean Hands | [id.human.tech/sandbox/clean-hands](https://id.human.tech/sandbox/clean-hands) |
+| Biometrics | Coming soon |
+
 ## What each verification checks
 
 | Verification | What is checked | Coverage |
 |---|---|---|
-| **Government ID** | A third-party identity verification provider, such as Onfido, checks the document and matches the user's face to it. The check must come back clear. | Passports, driver's licenses and national ID cards issued by about 190 countries. |
+| **Government ID** | A third-party identity verification provider, such as Onfido, checks the document and matches the user's face to it. The check must come back clear. | Passports, driver's licenses and other government IDs from about 190 issuing countries. Accepted document types vary by country. |
 | **Phone** | The user confirms a one-time code sent by SMS. Numbers with a high fraud risk are rejected. | Most countries. Numbers from India, Indonesia, Myanmar, Burundi, Bolivia and Tanzania are not supported. |
 | **Biometrics** | A liveness check, then a 3D face search against everyone already verified. No document is needed, and the face is not linked to a name. | All countries. |
-| **Proof of Clean Hands** | A government ID check, then screening of the user's name and date of birth against sanctions and politically exposed persons (PEP) lists. | Sources include OFAC SDN and other US lists, the EU consolidated list, UK Treasury, FATF, FinCEN 311, the FBI, Interpol and a PEP list. A sanctions match blocks the user. A PEP match blocks users from higher-risk countries. Other PEP matches ask the user to declare they are not that person. |
+| **Proof of Clean Hands** | A government ID check, then screening of the user's name and date of birth against sanctions and politically exposed persons (PEP) lists. | Sources include OFAC SDN and other US lists (OFAC, BIS and State Department), FATF, FinCEN 311, the FBI most-wanted list, Interpol red notices and a PEP list. A sanctions match blocks the user. A match against a PEP record from a higher-risk country also blocks the user. Other PEP matches ask the user to declare they are not that person. |
 
 ## One person, one wallet
 
@@ -74,30 +86,19 @@ How "same person" is decided depends on the verification:
 | Biometrics | A face that matches an existing face |
 
 Two limits to plan for:
-- **Verifications expire within one year.** After that, the same person can verify again, possibly with a different wallet. If your program runs longer than a year, record which wallets you have already accepted.
-- **Two different people with the same name and date of birth** cannot both pass the Government ID check under the same action ID.
+- **Verifications expire within one year.** From about 11 months after a Government ID, Phone or Clean Hands verification, the same person can verify again, possibly with a different wallet. Both wallets can show as verified for up to a month. If your program runs longer than 11 months, record which wallets you have already accepted.
+- **Two different people with the same name and date of birth** cannot both pass the Government ID check, or both pass Clean Hands, within the same 11 months.
 
 ## What your app receives
 
 Your app receives whether the wallet is verified and when the verification expires. It does not receive the user's name, date of birth, country, document or face.
 
-The identity verification provider processes the document and selfie under its own retention policy. To request deletion of a user's data, [contact us](https://tally.so/r/3X81KL).
+The identity verification provider processes the document and selfie under its own retention policy. To ask about deleting a user's data, [contact us](https://tally.so/r/3X81KL).
 
 ## What is not supported
 
 Individual Verifications do not check age, country of residence or accredited investor status, and your app cannot read the user's country. If your program must restrict buyers by country or check investor status, add your own check for that.
 
-
-### Sandbox Environment
-
-For testing and development, sandbox versions are available:
-
-| Verification | Sandbox Link |
-|--------------|--------------|
-| Government ID (KYC) | [id.human.tech/sandbox/gov-id](https://id.human.tech/sandbox/gov-id) |
-| Phone | [id.human.tech/sandbox/phone](https://id.human.tech/sandbox/phone) |
-| Proof of Clean Hands | [id.human.tech/sandbox/clean-hands](https://id.human.tech/sandbox/clean-hands) |
-| Biometrics | Coming soon |
 
 ## Supported Chains
 
