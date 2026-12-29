@@ -203,7 +203,7 @@ We recommend using the default action ID `123456789`. [Contact us](https://tally
 | `network` | Yes | Chain ID |
 | `snapshot` | Yes | Block height |
 | `addresses` | Yes | Comma-separated list of blockchain addresses |
-| `action-id` | No | Currently ignored. Snapshot strategies always use the default action ID. |
+| `action-id` | Yes | Your action ID for sybil resistance |
 
 ```bash filename="Sample request" copy
 curl --request GET \
