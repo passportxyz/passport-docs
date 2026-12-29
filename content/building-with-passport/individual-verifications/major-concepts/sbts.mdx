@@ -20,7 +20,7 @@ SoulBound Tokens (SBTs) are non-transferable tokens that were the original metho
 SBTs are:
 - **Non-transferable**: Cannot be sent to another address
 - **Tied to identity**: Represent a verified individual
-- **Time-limited**: Expire after 1 year and must be renewed
+- **Time-limited**: Expire within one year of issuance and must be renewed
 
 ## When to Use SBTs
 
@@ -61,7 +61,7 @@ All chains use consistent status codes when querying SBTs:
 | Status | Description |
 |--------|-------------|
 | `valid` | SBT exists and is active |
-| `expired` | SBT has passed its expiration date (1 year from issuance) |
+| `expired` | SBT has passed its expiration date (up to one year from issuance) |
 | `revoked` | SBT has been revoked |
 | `none` | No SBT found for this address |
 
