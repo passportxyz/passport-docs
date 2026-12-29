@@ -28,6 +28,22 @@ In the examples below, replace the following placeholder values with your actual
 https://api.holonym.io
 ```
 
+## Authentication
+
+No API key is needed. Cache results on your side rather than querying on every page load.
+
+## Errors
+
+| Status | Body | Cause |
+|---|---|---|
+| 400 | `{"error": "Request query params do not include user address"}` | `user` is missing |
+| 400 | `{"error": "Request query params do not include action-id"}` | `action-id` is missing |
+| 400 | `{"error": "Invalid user address"}` | `user` is not a valid EVM address |
+| 400 | `{"error": "Invalid action-id"}` | `action-id` is not a number |
+| 500 | `{"error": "An unexpected error occured"}` | Server error. Retry later. |
+
+A wallet that is not verified, or is a duplicate of another wallet, returns `200` with `{"result": false}`. The API does not say which.
+
 ## Action IDs
 
 Action IDs enable sybil resistance. Use the default action ID `123456789` for most use cases - it provides universal uniqueness across all applications.
@@ -187,7 +203,7 @@ We recommend using the default action ID `123456789`. [Contact us](https://tally
 | `network` | Yes | Chain ID |
 | `snapshot` | Yes | Block height |
 | `addresses` | Yes | Comma-separated list of blockchain addresses |
-| `action-id` | Yes | Your action ID for sybil resistance |
+| `action-id` | No | Currently ignored. Snapshot strategies always use the default action ID. |
 
 ```bash filename="Sample request" copy
 curl --request GET \
